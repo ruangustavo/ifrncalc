@@ -84,9 +84,7 @@ export function TableGrades({ gradesResponse }: TableGradesProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex justify-end empty:hidden">
-        <ClearEditedGradesButton />
-      </div>
+      <ClearEditedGradesButton />
       <ul className="divide-y overflow-hidden rounded-3xl bg-card ring-1 ring-foreground/10 md:hidden">
         {rows.map(({ grade, outlook }) => (
           <li key={grade.id} className="@container px-4 pt-3.5 pb-4">
