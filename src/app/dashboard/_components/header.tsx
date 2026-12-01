@@ -5,7 +5,6 @@ import { SignInButton } from "@/app/(app)/_components/sign-in-button"
 import { siteConfig } from "@/config/site"
 import { cn } from "@/lib/utils"
 
-import { InstallGuide } from "./install/install-guide"
 import { MobileTabBar } from "./mobile-tab-bar"
 import { NavLink } from "./nav-link"
 import { UserMenu } from "./user-menu"
@@ -50,12 +49,7 @@ export function Header({ viewer = "member" }: { viewer?: Viewer }) {
           )}
         </div>
       </header>
-      {viewer === "member" && (
-        <>
-          <MobileTabBar />
-          <InstallGuide />
-        </>
-      )}
+      {viewer === "member" && <MobileTabBar />}
     </>
   )
 }

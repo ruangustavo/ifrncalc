@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 
-import { isInstalledApp } from "./install/is-installed-app"
+import { isInstalledApp } from "./is-installed-app"
 
 const STALE_AFTER_MS = 5 * 60 * 1000
 
