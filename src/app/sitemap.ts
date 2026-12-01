@@ -11,13 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: "2026-11-23",
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${baseUrl}/calculadora`,
-      lastModified: new Date(),
+      lastModified: "2026-11-20",
       changeFrequency: "weekly",
       priority: 0.9,
     },
