@@ -1,5 +1,7 @@
 Design: read docs/design.md before changing UI, copy, colors or motion in the app or the landing.
 
+Signed-in testing (browser checks, Lighthouse): `bun run build && bun run start:mock` serves the production build with "Conectar com SUAP" signing in as a mock student. `PORT` picks the port, default 3000.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

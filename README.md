@@ -48,6 +48,8 @@ Para obter o `CLIENT_ID` e o `CLIENT_SECRET`, é necessário criar um aplicativo
 
 Para testar sem uma conta no SUAP, defina `SUAP_MOCK=true` no `.env.local` (junto com `NEXTAUTH_SECRET` e `NEXTAUTH_URL`). O botão "Conectar com SUAP" passa a logar direto como um aluno demo, e o boletim e o IRA vêm de dados fake em `src/lib/suap/mock.ts`, sem nenhuma chamada ao SUAP.
 
+Para subir o build de produção nesse modo sem criar o `.env.local`, rode `bun run build && bun run start:mock` (a porta padrão é 3000; troque com `PORT=3001 bun run start:mock`).
+
 ## Contribuição
 
 Para contribuir com o projeto, basta criar uma issue ou um pull request. O projeto está aberto para contribuições.
