@@ -11,7 +11,11 @@ import { displayFont } from "./(app)/_components/display-font"
 import { handFont } from "./(app)/_components/hand-font"
 import { Providers } from "./providers"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "optional",
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
