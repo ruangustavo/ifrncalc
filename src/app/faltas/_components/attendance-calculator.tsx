@@ -27,7 +27,7 @@ export function AttendanceCalculator() {
         )}
       >
         {view.kind === "message" ? (
-          <div className="flex min-h-26 flex-col justify-center">
+          <div className="flex min-h-45 flex-col justify-center @xs:min-h-30">
             <p className="text-2xl leading-tight font-extrabold tracking-tight text-balance">
               {view.title}
             </p>
@@ -36,7 +36,7 @@ export function AttendanceCalculator() {
             </p>
           </div>
         ) : (
-          <div className="flex min-h-26 flex-col gap-4 @xs:flex-row @xs:items-end @xs:justify-between @xs:gap-6">
+          <div className="flex min-h-45 flex-col gap-4 @xs:min-h-30 @xs:flex-row @xs:items-end @xs:justify-between @xs:gap-6">
             <div>
               <p className="text-xs font-semibold tracking-wide uppercase">
                 Sua frequência
