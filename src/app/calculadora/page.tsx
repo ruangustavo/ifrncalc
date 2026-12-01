@@ -7,6 +7,7 @@ import { useMemo, useState } from "react"
 import { SignInButton } from "@/app/(app)/_components/sign-in-button"
 import { Header } from "@/app/dashboard/_components/header"
 import { FeedbackLink } from "@/components/feedback-link"
+import { siteConfig } from "@/config/site"
 
 import { computeResult } from "./_components/calc-result"
 import { DEFAULT_GRADES, type DisciplineType } from "./_components/discipline"
@@ -44,7 +45,7 @@ export default function Calculadora() {
     name: "Calculadora de Média IFRN",
     description:
       "Ferramenta para calcular média ponderada no Instituto Federal do Rio Grande do Norte (IFRN)",
-    url: "https://ifrncalc.com/calculadora",
+    url: `${siteConfig.url}/calculadora`,
     applicationCategory: "EducationalApplication",
     operatingSystem: "Web Browser",
     offers: {
