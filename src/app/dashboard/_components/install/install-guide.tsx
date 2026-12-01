@@ -2,7 +2,6 @@
 
 import { useEffect } from "react"
 
-import { recordAppInstalled } from "@/actions/record-event"
 import {
   Credenza,
   CredenzaContent,
@@ -34,7 +33,6 @@ export function InstallGuide() {
 
     function onAppInstalled() {
       markInstalled()
-      void recordAppInstalled()
     }
 
     window.addEventListener("beforeinstallprompt", onBeforeInstallPrompt)

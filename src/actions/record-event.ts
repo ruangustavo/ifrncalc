@@ -80,7 +80,3 @@ export async function recordInstallGuideOpened(
         : "install_guide_opened_menu",
   })
 }
-
-export async function recordAppInstalled(): Promise<void> {
-  await recordForCurrentStudent({ type: "app_installed" })
-}

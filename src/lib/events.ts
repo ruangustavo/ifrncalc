@@ -11,7 +11,6 @@ export type AppEvent =
   | { type: "grade_simulated" }
   | { type: "install_guide_opened_banner" }
   | { type: "install_guide_opened_menu" }
-  | { type: "app_installed" }
 
 export type InstallGuideSource = "banner" | "menu"
 
