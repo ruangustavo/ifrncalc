@@ -9,6 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "start:mock": "sh -c 'PORT=${PORT:-3000} SUAP_MOCK=true NEXTAUTH_SECRET=mock NEXTAUTH_URL=http://localhost:${PORT:-3000} next start'",
     "format": "oxfmt ./src",
     "format:check": "oxfmt --check ./src",
     "typecheck": "tsc --noEmit",
