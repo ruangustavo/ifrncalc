@@ -1,3 +1,4 @@
+import type { Session } from "next-auth"
 import Link from "next/link"
 
 import { BrandMark } from "@/app/(app)/_components/brand-mark"
@@ -9,9 +10,12 @@ import { MobileTabBar } from "./mobile-tab-bar"
 import { NavLink } from "./nav-link"
 import { UserMenu } from "./user-menu"
 
-type Viewer = "member" | "guest" | "pending"
+export type Viewer =
+  | { kind: "member"; user: Session["user"] }
+  | { kind: "guest" }
+  | { kind: "pending" }
 
-export function Header({ viewer = "member" }: { viewer?: Viewer }) {
+export function Header({ viewer }: { viewer: Viewer }) {
   return (
     <>
       <header className="sticky top-0 z-50 bleed-safe-top bg-chrome text-chrome-foreground">
@@ -22,12 +26,12 @@ export function Header({ viewer = "member" }: { viewer?: Viewer }) {
             className="flex items-center gap-2 text-lg font-bold tracking-tight"
           >
             <BrandMark className="size-5" dotClassName="fill-grade-hard" />
-            <span className={cn(viewer === "member" && "max-md:hidden")}>
+            <span className={cn(viewer.kind === "member" && "max-md:hidden")}>
               {siteConfig.name}
             </span>
           </Link>
 
-          {viewer === "member" && (
+          {viewer.kind === "member" && (
             <>
               <nav
                 aria-label="Principal"
@@ -37,19 +41,19 @@ export function Header({ viewer = "member" }: { viewer?: Viewer }) {
                 <NavLink href="/calculadora">Calculadora</NavLink>
               </nav>
               <div className="ml-auto flex items-center md:col-start-3 md:justify-self-end">
-                <UserMenu />
+                <UserMenu user={viewer.user} />
               </div>
             </>
           )}
 
-          {viewer === "guest" && (
+          {viewer.kind === "guest" && (
             <div className="ml-auto flex items-center md:col-start-3 md:justify-self-end">
               <SignInButton size="sm" variant="chrome" />
             </div>
           )}
         </div>
       </header>
-      {viewer === "member" && <MobileTabBar />}
+      {viewer.kind === "member" && <MobileTabBar />}
     </>
   )
 }

@@ -74,7 +74,7 @@ export function Calculator({ user }: { user: Session["user"] | null }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <Header viewer={user ? "member" : "guest"} />
+      <Header viewer={user ? { kind: "member", user } : { kind: "guest" }} />
       <main className="mx-auto w-full max-w-xl flex-1 px-4 pt-6 pb-28 sm:pt-10">
         <ResultTop result={result} />
         <GradeGrid

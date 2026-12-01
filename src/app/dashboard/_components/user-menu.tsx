@@ -2,7 +2,8 @@
 
 import { ArrowDown01Icon, Logout03Icon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { signOut, useSession } from "next-auth/react"
+import type { Session } from "next-auth"
+import { signOut } from "next-auth/react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -23,10 +24,9 @@ function initialsOf(name: string) {
     .join("")
 }
 
-export function UserMenu() {
-  const { data: session } = useSession()
-  const name = session?.user?.name ?? ""
-  const enrollment = session?.user?.id
+export function UserMenu({ user }: { user: Session["user"] }) {
+  const name = user.name ?? ""
+  const enrollment = user.id
 
   return (
     <DropdownMenu>

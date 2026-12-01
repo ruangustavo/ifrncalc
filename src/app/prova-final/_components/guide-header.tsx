@@ -9,7 +9,13 @@ export function GuideHeader() {
 
   return (
     <Header
-      viewer={status === "loading" ? "pending" : session ? "member" : "guest"}
+      viewer={
+        status === "loading"
+          ? { kind: "pending" }
+          : session
+            ? { kind: "member", user: session.user }
+            : { kind: "guest" }
+      }
     />
   )
 }
