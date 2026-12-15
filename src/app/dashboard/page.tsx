@@ -15,12 +15,13 @@ import { db } from "@/lib/db"
 import { notifyError } from "@/lib/notify"
 import { StudentIdentitySchema, upsertStudent } from "@/lib/students"
 import { GradesProvider } from "@/store/grades"
+import { periodAttendance } from "@/utils/attendance"
 
 import { GithubSignature } from "./_components/github-signature"
-import { IraCard } from "./_components/ira-card"
 import { MaintenanceNotice } from "./_components/maintenance-notice"
 import { ReportHeading } from "./_components/report-heading"
 import { StandaloneRefresh } from "./_components/standalone-refresh"
+import { StudentStats } from "./_components/student-stats"
 import { TableGrades } from "./_components/table-grades"
 import { VisitRecorder } from "./_components/visit-recorder"
 
@@ -70,7 +71,14 @@ export default async function Dashboard() {
           course={studentData.academic?.course}
           courseStage={studentData.academic?.currentPeriod}
         />
-        {studentData.ira !== undefined && <IraCard ira={studentData.ira} />}
+        <StudentStats
+          ira={studentData.ira}
+          attendance={
+            gradesResponse.success
+              ? periodAttendance(gradesResponse.grades)
+              : null
+          }
+        />
       </div>
       {!feedbackDismissed && <FeedbackBanner user={session.user} />}
       <GradesProvider

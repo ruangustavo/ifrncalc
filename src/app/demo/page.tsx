@@ -1,5 +1,5 @@
-import { IraCard } from "@/app/dashboard/_components/ira-card"
 import { ReportHeading } from "@/app/dashboard/_components/report-heading"
+import { StudentStats } from "@/app/dashboard/_components/student-stats"
 import { TableGrades } from "@/app/dashboard/_components/table-grades"
 import { parseIra } from "@/lib/ira"
 import { toDisciplines } from "@/lib/suap/boletim"
@@ -9,6 +9,7 @@ import {
   DEMO_STUDENT_DATA,
 } from "@/lib/suap/demo-student"
 import { GradesProvider } from "@/store/grades"
+import { periodAttendance } from "@/utils/attendance"
 
 import { BackLink } from "./_components/back-link"
 import { DemoCta } from "./_components/demo-cta"
@@ -21,6 +22,8 @@ const period = {
 
 const demoIra = parseIra(DEMO_STUDENT_DATA.ira)
 
+const demoGrades = toDisciplines(DEMO_BOLETIM)
+
 export default function Demo() {
   return (
     <div className="space-y-6 pt-6 pb-28 lg:pt-10">
@@ -32,13 +35,16 @@ export default function Demo() {
           course={DEMO_STUDENT_DATA.curso}
           courseStage={DEMO_STUDENT_DATA.periodo_referencia}
         />
-        {demoIra !== null && <IraCard ira={demoIra} />}
+        <StudentStats
+          ira={demoIra ?? undefined}
+          attendance={periodAttendance(demoGrades)}
+        />
       </div>
       <GradesProvider scope={{ kind: "demo" }}>
         <TableGrades
           gradesResponse={{
             success: true,
-            grades: toDisciplines(DEMO_BOLETIM),
+            grades: demoGrades,
             period,
           }}
         />
