@@ -29,6 +29,15 @@ Text on any `grade-*` surface uses `text-foreground`. The tier logic lives in `s
 - Build from the primitives in `src/components/ui/`. On a `chrome` surface use the `chrome` (filled) and `ghost-chrome` Button variants.
 - Style with semantic classes only: `bg-background`, `text-foreground`, `text-primary`, `bg-grade-reachable`.
 
+## Shape and alignment
+
+A student compares stacked cards edge to edge on a 390px screen, so any mismatch shows.
+
+- Radius by level: `rounded-3xl` for a card that sits on the page (the table, the discipline list, a calculator card), `rounded-2xl` for a piece inside a card (grade cell, final exam band, tile). Cards stacked in one column share the same radius.
+- Padding is even: `py-*` and `px-*`, not a different `pt-*` and `pb-*`, unless the difference corrects something optical and the reason is visible in the diff.
+- Inner insets line up with the neighbor: a block above the grades uses the list's `px-4` on the phone and the table's `px-6` from `md`, so text starts at the same x.
+- Check by measuring, not by eye: in the browser, compare the gap above and below the text, the left and right edges, and the computed radius.
+
 ## Type
 
 Inter everywhere, titles and big numbers included. Weight and size carry the hierarchy: `font-bold`/`font-extrabold`, `tracking-tight`, `tabular-nums` on grades.
@@ -44,6 +53,7 @@ Little, quick, and only where it explains a change of state.
 ## Done when
 
 - Every class in the changed components comes from the token table above.
+- Stacked cards share a radius and their edges and text insets line up, measured at 390px and at `md`.
 - The diff adds no `dark:` variant, no landing token (`forest`, `ink`, `cream`, `lime`, `sun`, `coral`) and no `font-display`.
 - `bun run lint`, `bun run typecheck` and `bun run build` pass.
 - Every changed text was checked against the copy rules in `design.md`.
