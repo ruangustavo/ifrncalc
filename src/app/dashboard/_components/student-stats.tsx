@@ -20,7 +20,7 @@ export function StudentStats({ ira, attendance }: StudentStatsProps) {
     <section
       aria-label="Seus números"
       className={cn(
-        "w-full overflow-hidden rounded-2xl bg-card ring-1 ring-foreground/10",
+        "w-full overflow-hidden rounded-3xl bg-card ring-1 ring-foreground/10",
         !both && "md:w-fit md:min-w-40",
       )}
     >
@@ -31,7 +31,7 @@ export function StudentStats({ ira, attendance }: StudentStatsProps) {
         )}
       >
         {ira !== undefined && (
-          <div className="px-4 pt-2.5 pb-2 md:px-6 md:py-2.5">
+          <div className="px-4 py-2.5 md:px-6">
             <h2 className="flex items-center gap-1 text-xs text-muted-foreground md:text-sm">
               IRA
               <IraHelp />
@@ -44,7 +44,7 @@ export function StudentStats({ ira, attendance }: StudentStatsProps) {
         {view && (
           <div
             className={cn(
-              "px-4 pt-2.5 pb-2 md:px-6 md:py-2.5",
+              "px-4 py-2.5 md:px-6",
               view.tone === "alert" && "md:bg-grade-hard",
             )}
           >
@@ -70,7 +70,7 @@ export function StudentStats({ ira, attendance }: StudentStatsProps) {
       {view && (
         <p
           className={cn(
-            "border-t border-foreground/10 px-4 py-2 text-xs text-pretty md:hidden",
+            "border-t border-foreground/10 px-4 py-2.5 text-xs text-pretty md:hidden",
             view.tone === "alert"
               ? "bg-grade-hard font-semibold text-foreground"
               : "text-muted-foreground",
