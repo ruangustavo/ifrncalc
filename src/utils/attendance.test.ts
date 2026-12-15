@@ -4,6 +4,7 @@ import { test } from "node:test"
 import {
   absenceLimit,
   describeAbsences,
+  periodAttendance,
   rateFrom,
   toAttendance,
 } from "./attendance.ts"
@@ -52,4 +53,25 @@ test("the rate is the share of classes attended, rounded down", () => {
 test("the absence limit is 25% of the period's classes, rounded down", () => {
   assert.equal(absenceLimit(800), 200)
   assert.equal(absenceLimit(1030), 257)
+})
+
+test("the period sums every discipline's classes and absences", () => {
+  assert.deepEqual(
+    periodAttendance([
+      { hours: 120, attendance: { absences: 4, rate: 93, classesHeld: 64 } },
+      { hours: 90, attendance: { absences: 11, rate: 77, classesHeld: 48 } },
+      { hours: 60, attendance: null },
+    ]),
+    { absences: 15, rate: 86, limit: 67 },
+  )
+})
+
+test("the period has no attendance before any class is held", () => {
+  assert.equal(
+    periodAttendance([
+      { hours: 120, attendance: null },
+      { hours: 60, attendance: null },
+    ]),
+    null,
+  )
 })
