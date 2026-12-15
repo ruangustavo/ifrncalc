@@ -47,3 +47,31 @@ export function rateFrom({
 export function absenceLimit(classes: number): number {
   return Math.floor((classes * (100 - MINIMUM_RATE)) / 100)
 }
+
+export interface PeriodAttendance {
+  absences: number
+  rate: number
+  limit: number
+}
+
+export function periodAttendance(
+  disciplines: { hours: number; attendance: Attendance | null }[],
+): PeriodAttendance | null {
+  let plannedClasses = 0
+  let classesHeld = 0
+  let absences = 0
+
+  for (const { hours, attendance } of disciplines) {
+    plannedClasses += hours
+    classesHeld += attendance?.classesHeld ?? 0
+    absences += attendance?.absences ?? 0
+  }
+
+  if (classesHeld === 0) return null
+
+  return {
+    absences,
+    rate: rateFrom({ classes: classesHeld, absences }),
+    limit: absenceLimit(plannedClasses),
+  }
+}
