@@ -65,12 +65,13 @@ export default async function Dashboard() {
 
   return (
     <div className="space-y-6 pt-6 pb-28 lg:pt-10">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <ReportHeading
-          period={gradesResponse.success ? gradesResponse.period : undefined}
-          course={studentData.academic?.course}
-          courseStage={studentData.academic?.currentPeriod}
-        />
+      <ReportHeading
+        period={gradesResponse.success ? gradesResponse.period : undefined}
+        course={studentData.academic?.course}
+        courseStage={studentData.academic?.currentPeriod}
+      />
+      {!feedbackDismissed && <FeedbackBanner user={session.user} />}
+      <div className="space-y-6 md:space-y-2">
         <StudentStats
           ira={studentData.ira}
           attendance={
@@ -79,13 +80,12 @@ export default async function Dashboard() {
               : null
           }
         />
+        <GradesProvider
+          scope={{ kind: "student", onGradeSimulated: recordGradeSimulated }}
+        >
+          <TableGrades gradesResponse={gradesResponse} />
+        </GradesProvider>
       </div>
-      {!feedbackDismissed && <FeedbackBanner user={session.user} />}
-      <GradesProvider
-        scope={{ kind: "student", onGradeSimulated: recordGradeSimulated }}
-      >
-        <TableGrades gradesResponse={gradesResponse} />
-      </GradesProvider>
       <FeedbackCard user={session.user} />
       {showGithubSignature && <GithubSignature />}
       <MaintenanceNotice />

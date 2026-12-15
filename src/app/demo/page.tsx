@@ -29,26 +29,26 @@ export default function Demo() {
     <div className="space-y-6 pt-6 pb-28 lg:pt-10">
       <BackLink />
       <DemoNotice />
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <ReportHeading
-          period={period}
-          course={DEMO_STUDENT_DATA.curso}
-          courseStage={DEMO_STUDENT_DATA.periodo_referencia}
-        />
+      <ReportHeading
+        period={period}
+        course={DEMO_STUDENT_DATA.curso}
+        courseStage={DEMO_STUDENT_DATA.periodo_referencia}
+      />
+      <div className="space-y-6 md:space-y-2">
         <StudentStats
           ira={demoIra ?? undefined}
           attendance={periodAttendance(demoGrades)}
         />
+        <GradesProvider scope={{ kind: "demo" }}>
+          <TableGrades
+            gradesResponse={{
+              success: true,
+              grades: demoGrades,
+              period,
+            }}
+          />
+        </GradesProvider>
       </div>
-      <GradesProvider scope={{ kind: "demo" }}>
-        <TableGrades
-          gradesResponse={{
-            success: true,
-            grades: demoGrades,
-            period,
-          }}
-        />
-      </GradesProvider>
       <DemoCta />
     </div>
   )
