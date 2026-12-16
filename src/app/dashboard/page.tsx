@@ -15,8 +15,10 @@ import { db } from "@/lib/db"
 import { notifyError } from "@/lib/notify"
 import { StudentIdentitySchema, upsertStudent } from "@/lib/students"
 import { GradesProvider } from "@/store/grades"
+import { periodApproved } from "@/utils/approval"
 import { periodAttendance } from "@/utils/attendance"
 
+import { ApprovalCelebration } from "./_components/approval-celebration"
 import { GithubSignature } from "./_components/github-signature"
 import { MaintenanceNotice } from "./_components/maintenance-notice"
 import { ReportHeading } from "./_components/report-heading"
@@ -64,33 +66,41 @@ export default async function Dashboard() {
   })
 
   return (
-    <div className="space-y-6 pt-6 pb-28 lg:pt-10">
-      <ReportHeading
-        period={gradesResponse.success ? gradesResponse.period : undefined}
-        course={studentData.academic?.course}
-        courseStage={studentData.academic?.currentPeriod}
-      />
-      {!feedbackDismissed && <FeedbackBanner user={session.user} />}
-      <div className="space-y-6 md:space-y-2">
-        <StudentStats
-          ira={studentData.ira}
-          attendance={
-            gradesResponse.success
-              ? periodAttendance(gradesResponse.grades)
-              : null
-          }
+    <>
+      <div className="space-y-6 pt-6 pb-28 lg:pt-10">
+        <ReportHeading
+          period={gradesResponse.success ? gradesResponse.period : undefined}
+          course={studentData.academic?.course}
+          courseStage={studentData.academic?.currentPeriod}
         />
-        <GradesProvider
-          scope={{ kind: "student", onGradeSimulated: recordGradeSimulated }}
-        >
-          <TableGrades gradesResponse={gradesResponse} />
-        </GradesProvider>
+        {!feedbackDismissed && <FeedbackBanner user={session.user} />}
+        <div className="space-y-6 md:space-y-2">
+          <StudentStats
+            ira={studentData.ira}
+            attendance={
+              gradesResponse.success
+                ? periodAttendance(gradesResponse.grades)
+                : null
+            }
+          />
+          <GradesProvider
+            scope={{ kind: "student", onGradeSimulated: recordGradeSimulated }}
+          >
+            <TableGrades gradesResponse={gradesResponse} />
+          </GradesProvider>
+        </div>
+        <FeedbackCard user={session.user} />
+        {showGithubSignature && <GithubSignature />}
+        <MaintenanceNotice />
+        <VisitRecorder />
+        <StandaloneRefresh />
       </div>
-      <FeedbackCard user={session.user} />
-      {showGithubSignature && <GithubSignature />}
-      <MaintenanceNotice />
-      <VisitRecorder />
-      <StandaloneRefresh />
-    </div>
+      {gradesResponse.success && periodApproved(gradesResponse.grades) && (
+        <ApprovalCelebration
+          period={gradesResponse.period}
+          disciplines={gradesResponse.grades.length}
+        />
+      )}
+    </>
   )
 }
